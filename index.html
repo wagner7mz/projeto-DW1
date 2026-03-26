@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Bhaskara</title>
+</head>
+<body>
+    
+</body>
+</html>
+<h1>Calculadora de Bhaskara</h1>
+    <p>Fórmula: ax² + bx + c = 0</p>
+    
+    <form id="form">
+        <label>Coeficiente a: <input type="number" id="a" step="any" required></label><br><br>
+        <label>Coeficiente b: <input type="number" id="b" step="any" required></label><br><br>
+        <label>Coeficiente c: <input type="number" id="c" step="any" required></label><br><br>
+        <button type="button" id="calcular">Calcular</button>
+        <button type="button" id="limpar">Limpar</button>
+    </form>
+
+    <div id="resultado" style="display:none; margin-top: 20px; border: 1px solid #ccc; padding: 10px;">
+        <h2>Resultado</h2>
+        <p>Discriminante (Δ): <strong id="delta">0</strong></p>
+        <div id="raizes"></div>
+    </div>
+
+    <script>
+        const inputA = document.getElementById('a');
+        const inputB = document.getElementById('b');
+        const inputC = document.getElementById('c');
+        const btnCalcular = document.getElementById('calcular');
+        const btnLimpar = document.getElementById('limpar');
+        const resultadoDiv = document.getElementById('resultado');
+        const deltaSpan = document.getElementById('delta');
+        const raizesDiv = document.getElementById('raizes');
+
+        btnCalcular.addEventListener('click', calcular);
+        btnLimpar.addEventListener('click', limpar);
+
+        function calcular() {
+            const a = parseFloat(inputA.value);
+            const b = parseFloat(inputB.value);
+            const c = parseFloat(inputC.value);
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                alert('Por favor, preencha todos os campos com números válidos.');
+                return;
+            }
+
+            if (a === 0) {
+                alert('O coeficiente "a" não pode ser zero.');
+                return;
+            }
+
+            const delta = b * b - 4 * a * c;
+            deltaSpan.textContent = delta.toFixed(4);
+            raizesDiv.innerHTML = '';
+
+            if (delta < 0) {
+                raizesDiv.innerHTML = '<p>Sem raízes reais (Δ < 0)</p>';
+            } else if (delta === 0) {
+                const x = -b / (2 * a);
+                raizesDiv.innerHTML = `<p>Raiz única: x = ${x.toFixed(4)}</p>`;
+            } else {
+                const raizDelta = Math.sqrt(delta);
+                const x1 = (-b + raizDelta) / (2 * a);
+                const x2 = (-b - raizDelta) / (2 * a);
+                raizesDiv.innerHTML = `<p>x₁ = ${x1.toFixed(4)}</p><p>x₂ = ${x2.toFixed(4)}</p>`;
+            }
+
+            resultadoDiv.style.display = 'block';
+        }
+
+        function limpar() {
+            inputA.value = '';
+            inputB.value = '';
+            inputC.value = '';
+            resultadoDiv.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
